@@ -2,7 +2,7 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
-  // ─── Users (mahasiswa & staff dining) ─────────────────────
+  // ─── Users (pelajar & staff dining) ─────────────────────
   users: defineTable({
     name: v.string(),
     email: v.string(),

@@ -1,50 +1,90 @@
-# Welcome to your Expo app 👋
+# Opportunity — The Mentorship & AI-Learning Hub
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Opportunity adalah aplikasi EdTech dengan 3 peran terpisah:
 
-## Get started
+- **Pelajar**: fokus belajar, AI chatbot, learning path, matchmaking, mentoring, OCR scan.
+- **Pengajar**: menerima request mentoring, chat dengan pelajar, dan AI assistant mengajar.
+- **Admin**: memantau user, sesi, dan log aktivitas platform.
 
-1. Install dependencies
+## Fitur yang sudah ada
 
-   ```bash
-   npm install
-   ```
+### 1) Login 3 Peran (Role-based)
 
-2. Start the app
+- Login **Pelajar**, **Pengajar**, dan **Admin**.
+- Setelah login, user diarahkan ke beranda sesuai perannya.
+- Beranda tiap peran terpisah penuh.
 
-   ```bash
-   npx expo start
-   ```
+### 2) Pelajar (Learner Workspace)
 
-In the output, you'll find options to open the app in a
+- Dashboard progres dan aksi cepat.
+- **Smart Ask AI Chatbot** (Gemini, model terbaik + fallback).
+- **AI-Powered Learning Path** adaptif berdasarkan goal karier.
+- **On-Demand Mentorship** (kirim request ke pengajar).
+- **Library** resource gratis terkurasi.
+- **Scan to Learn** (OCR + AI summary + mini quiz).
+- **AI Study Group Matchmaking** (K-Means clustering).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 3) Pengajar (Teacher Workspace)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Dashboard pengajar dengan ringkasan request.
+- Kelola request mentoring (accept/ongoing/completed).
+- Chat mentoring per request.
+- AI Assistant untuk menyusun materi/strategi mengajar.
 
-## Get a fresh project
+### 4) Admin (Admin Workspace)
 
-When you're ready, run:
+- Monitoring total pengguna, request, dan sesi.
+- Manajemen status akun user (aktif/nonaktif, non-admin).
+- Monitoring semua sesi mentoring.
+- Laporan log aktivitas platform (login, AI usage, request, sesi).
+
+## AI Integration (Best Model Strategy)
+
+Implementasi chatbot memakai **Google Gemini API** dengan strategi model:
+
+1. Primary: `gemini-2.5-pro` (kualitas terbaik)
+2. Fallback: `gemini-2.5-flash`
+3. Fallback tambahan: `gemini-1.5-flash`
+
+## Setup
+
+### 1) Install dependency
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2) Isi environment variable
 
-## Learn more
+File `.env` sudah disiapkan. Isi API key Gemini kamu:
 
-To learn more about developing your project with Expo, look at the following resources:
+```env
+EXPO_PUBLIC_GEMINI_API_KEY=your_real_gemini_api_key
+EXPO_PUBLIC_GEMINI_MODEL_PRIMARY=gemini-2.5-pro
+EXPO_PUBLIC_GEMINI_MODEL_FALLBACK=gemini-2.5-flash
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3) Jalankan app
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+## Akun demo login
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Pelajar**
+  - Email: `learner@opportunity.id`
+  - Password: `learner123`
+
+- **Pengajar**
+  - Email: `teacher@opportunity.id`
+  - Password: `teacher123`
+
+- **Admin**
+  - Email: `admin@opportunity.id`
+  - Password: `admin123`
+
+## Catatan Implementasi
+
+- Data aplikasi disimpan lokal menggunakan `AsyncStorage` untuk demo/prototipe kuliah.
+- Untuk production, API key sebaiknya dipindah ke backend agar lebih aman.

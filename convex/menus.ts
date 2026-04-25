@@ -52,7 +52,7 @@ export const getWeeklyMenu = query({
   },
 });
 
-// ─── Get Menu Favorites (jumlah mahasiswa makan per menu) ───
+// ─── Get Menu Favorites (jumlah pelajar makan per menu) ───
 export const getMenuPopularity = query({
   args: { week_start: v.string() },
   handler: async (ctx, args) => {
